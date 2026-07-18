@@ -1,0 +1,132 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Daybreak - always-on portfolio brief agent.
+  One Lambda, triggered daily by EventBridge Scheduler, reads GitHub repos,
+  has Nova Lite write a brief, emails it via SES. Read-only. It reports, you decide.
+
+# ---------------------------------------------------------------------------
+# What this template DOES create: Lambda, its IAM role, the daily schedule +
+# its role, and the error alarm.
+# What it does NOT create (do these by hand once, see WIRING checklist):
+#   1. Bedrock model access for Nova Lite (console: Bedrock > Model access).
+#   2. The SES verified email identity.
+#   3. The SSM SecureString /daybreak/github-token (never put a secret in a template).
+# Deploy region MUST be us-east-1 (the Bedrock inference-profile ARN is region-specific).
+# ---------------------------------------------------------------------------
+
+Parameters:
+  NotifyEmail:
+    Type: String
+    Default: lashara.cordero@calbrightcollege.org
+    Description: Verified SES address used as both sender and recipient.
+  GitHubUser:
+    Type: String
+    Default: earlgreyhot1701d
+  TokenParamName:
+    Type: String
+    Default: /daybreak/github-token
+    Description: Name of the pre-created SSM SecureString holding the GitHub PAT.
+
+Resources:
+
+  NumberOneFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: daybreak
+      Runtime: python3.13
+      Handler: lambda_function.lambda_handler
+      CodeUri: .
+      Timeout: 60
+      MemorySize: 256
+      Architectures: [arm64]
+      Environment:
+        Variables:
+          GITHUB_USER: !Ref GitHubUser
+          AWS_REGION_NAME: !Ref AWS::Region
+          MODEL_ID: us.amazon.nova-lite-v1:0
+          SSM_TOKEN_PARAM: !Ref TokenParamName
+          SENDER_EMAIL: !Ref NotifyEmail
+          RECIPIENT_EMAIL: !Ref NotifyEmail
+      Policies:
+        # Least privilege. Four capabilities, no wildcards except SES resource.
+        - Statement:
+            - Sid: InvokeNovaViaProfile
+              Effect: Allow
+              Action: bedrock:InvokeModel
+              # The inference profile AND the underlying model in every region
+              # the us. profile routes to. Omit any of these and Nova 403s
+              # with AccessDenied even after model access is enabled.
+              Resource:
+                - !Sub arn:aws:bedrock:us-east-1:${AWS::AccountId}:inference-profile/us.amazon.nova-lite-v1:0
+                - arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0
+                - arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0
+                - arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-lite-v1:0
+            - Sid: ReadGitHubToken
+              Effect: Allow
+              Action: ssm:GetParameter
+              Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${TokenParamName}
+            - Sid: SendBrief
+              Effect: Allow
+              Action: ses:SendEmail
+              Resource: "*"
+
+  # Role that lets EventBridge Scheduler invoke the function.
+  SchedulerInvokeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: daybreak-scheduler-role
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: invoke-daybreak
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt NumberOneFunction.Arn
+
+  # Daily 6:00 AM Pacific. Timezone-aware, so DST is handled for you.
+  DailySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: daybreak-daily
+      State: ENABLED
+      ScheduleExpression: cron(0 6 * * ? *)
+      ScheduleExpressionTimezone: America/Los_Angeles
+      FlexibleTimeWindow:
+        Mode: "OFF"
+      Target:
+        Arn: !GetAtt NumberOneFunction.Arn
+        RoleArn: !GetAtt SchedulerInvokeRole.Arn
+
+  # You said yes: alarm if the function errors on any day.
+  ErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: daybreak-errors
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref NumberOneFunction
+      Statistic: Sum
+      Period: 86400
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+Outputs:
+  FunctionName:
+    Value: !Ref NumberOneFunction
+  ScheduleName:
+    Value: !Ref DailySchedule
+  ManualInvokeHint:
+    Value: !Sub "aws lambda invoke --function-name ${NumberOneFunction} --region ${AWS::Region} out.json && cat out.json"

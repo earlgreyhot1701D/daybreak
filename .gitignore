@@ -1,0 +1,18 @@
+# Secrets never get committed. The GitHub PAT lives in SSM, entered by hand.
+.env
+.env.*
+*.pem
+*token*
+*secret*
+github_pat_*
+
+# Build artifacts
+function.zip
+.aws-sam/
+__pycache__/
+*.pyc
+out.json
+
+# Local scratch
+.DS_Store
+*.log

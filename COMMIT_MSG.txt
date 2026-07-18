@@ -1,0 +1,10 @@
+Daybreak: always-on portfolio brief agent
+
+- Lambda function: daily GitHub inventory, Nova brief, SES delivery
+- SAM template: EventBridge schedule, IAM least-privilege, CloudWatch alarm
+- Unit tests for trim_inventory (12 passing)
+- Deploy runbook (DEPLOY.md), go-live checklist (WIRING.md)
+- Autonomous fire proof (PROOF.md) with CloudWatch logs
+- Article draft (ARTICLE.md) for AWS Weekend Agent Challenge
+- MIT License (L. Cordero)
+- docs/: banner and CloudWatch screenshot for README
