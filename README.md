@@ -2,7 +2,7 @@
 
 # Daybreak
 
-An always-on AWS agent that keeps track of everything you ship so you don't have to.
+An always-on AWS agent that keeps track of everything I ship so I don't have to.
 
 *AI assisted. Human approved. Powered by NLP.*
 
@@ -16,7 +16,7 @@ I build fast and I build a lot. Right now that's 49 public repos. What I'm bad a
 
 ## The inspiration
 
-The AWS Weekend Agent Challenge set the shape: build an agent that runs on its own, does something useful while you're away, and has the result waiting when you get back. The best tool is the one you never have to open.
+The AWS Weekend Agent Challenge set the shape: build an agent that runs on its own, does something useful while I'm away, and has the result waiting when I get back. The best tool is the one I never have to open.
 
 So I wanted the review done before I even sat down. Not a dashboard I have to remember to check, not an app I have to open. A brief already in my inbox, waiting at first light. That's the name. Daybreak.
 
@@ -77,7 +77,7 @@ EventBridge Scheduler ──6 AM PT daily──▶ Lambda (Python, zero deps)
                    (token, SecureString)                (Converse API)
                                                               │
                                                               ▼
-                                                     SES ──▶ your inbox
+                                                     SES ──▶ my inbox
                           (CloudWatch logs + error alarm across the whole run)
 ```
 
