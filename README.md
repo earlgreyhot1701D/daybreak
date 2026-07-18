@@ -101,3 +101,7 @@ Claude for the architecture and PRD, Kiro for the spec-driven build, Amazon Nova
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+
+---
+
+*AI Assisted. Human Reviewed. Powered by NLP.*
