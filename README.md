@@ -34,6 +34,8 @@ It is read-only. It reports, I decide. It never writes to my repos.
 
 A real brief from a scheduled run:
 
+![Daybreak portfolio brief email](docs/DaybreakPortfolioBrief.png)
+
 ```
 Daybreak portfolio scan: 49 repos
 Declared live URL: 20   Quiet 90d+: 35   Archived: 0   No license: 20   Open issues: 20 across 2 repos
@@ -63,6 +65,8 @@ For each repo, Daybreak reads GitHub metadata: name, last push date, whether a l
 One deliberate limitation: a repo counts as live when it declares a homepage URL in its GitHub settings, not because the agent confirmed the site loads. Daybreak reports what the repos claim, not a verified uptime check. Actually pinging each URL is stubbed with implementation notes, left out of v1 on purpose to keep the first build small and honest.
 
 ## Architecture
+
+![Daybreak architecture diagram](docs/DaybreakArchitecture.png)
 
 ```
 EventBridge Scheduler ──6 AM PT daily──▶ Lambda (Python, zero deps)
