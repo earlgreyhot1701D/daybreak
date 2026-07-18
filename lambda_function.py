@@ -30,8 +30,8 @@ GITHUB_USER = os.environ.get("GITHUB_USER", "earlgreyhot1701d")
 AWS_REGION = os.environ.get("AWS_REGION_NAME", "us-east-1")
 MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-lite-v1:0")  # inference profile, NOT amazon.nova-lite-v1:0
 SSM_TOKEN_PARAM = os.environ.get("SSM_TOKEN_PARAM", "/daybreak/github-token")
-SENDER = os.environ.get("SENDER_EMAIL", "lashara.cordero@calbrightcollege.org")
-RECIPIENT = os.environ.get("RECIPIENT_EMAIL", "lashara.cordero@calbrightcollege.org")
+SENDER = os.environ.get("SENDER_EMAIL", "")
+RECIPIENT = os.environ.get("RECIPIENT_EMAIL", "")
 
 DESC_CAP = 200          # prompt-injection guard: cap attacker-influenceable text
 GITHUB_TIMEOUT = 10     # seconds

@@ -63,7 +63,7 @@ PASS: returns a Version number. The token now lives encrypted, never in code.
 
 ```bash
 aws ses verify-email-identity \
-  --email-address lashara.cordero@calbrightcollege.org \
+  --email-address YOUR_EMAIL@example.com \
   --region us-east-1
 ```
 Check your inbox, click the AWS verification link.

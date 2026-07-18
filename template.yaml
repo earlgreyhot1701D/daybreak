@@ -18,8 +18,8 @@ Description: >
 Parameters:
   NotifyEmail:
     Type: String
-    Default: lashara.cordero@calbrightcollege.org
-    Description: Verified SES address used as both sender and recipient.
+    Default: ""
+    Description: Verified SES address used as both sender and recipient. Set at deploy time.
   GitHubUser:
     Type: String
     Default: earlgreyhot1701d

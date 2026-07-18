@@ -27,7 +27,7 @@ FAIL `AccessDenied`: your IAM identity lacks `bedrock:InvokeModel`.
 
 ```bash
 aws ses verify-email-identity \
-  --email-address lashara.cordero@calbrightcollege.org \
+  --email-address YOUR_EMAIL@example.com \
   --region us-east-1
 ```
 

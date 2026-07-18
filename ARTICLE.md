@@ -41,8 +41,10 @@ One design choice I am proud of: structure is deterministic, flavor is generated
 
 Bedrock inference profiles, and why on-demand Nova needs the `us.` prefix and IAM that covers the fan-out regions. Least-privilege IAM for an agent: four actions, no wildcards, secret in Parameter Store instead of the environment. SES sandbox is fine when sender and recipient are the same verified address, which skips a production-access request. And the value of a hard line between deterministic logic and model reasoning, so the numbers are trustworthy and the writing is still warm.
 
-The proof it ran without me: I set the EventBridge schedule to fire at 8:07 PM, stepped away, and it went off on its own. It pulled all 49 repos, Nova wrote the brief, and SES delivered it in about 4 seconds, with the CloudWatch timestamp and the email to match. That was a real scheduled trigger, not a button, which is the whole point of the challenge. With autonomy proven, I set the production schedule to 6 AM Pacific daily. The verbatim CloudWatch logs, timestamps, and request IDs are in PROOF.md in the repo.
+The proof it ran without me: I set the EventBridge schedule to fire at 8:07 PM, stepped away, and it went off on its own. It pulled all 49 repos, Nova wrote the brief, and SES delivered it in about 4 seconds, with the CloudWatch timestamp and the email to match. That was a real scheduled trigger, not a button, which is the whole point of the challenge. With autonomy proven, I set the production schedule to 6 AM Pacific daily. The verbatim CloudWatch logs, timestamps, and request IDs are in [PROOF.md](https://github.com/earlgreyhot1701D/daybreak/blob/master/PROOF.md).
 
 ## Link to repo
 
-https://github.com/earlgreyhot1701d/daybreak
+Repo: [github.com/earlgreyhot1701D/daybreak](https://github.com/earlgreyhot1701D/daybreak)
+
+Proof of autonomous run: [PROOF.md](https://github.com/earlgreyhot1701D/daybreak/blob/master/PROOF.md)
