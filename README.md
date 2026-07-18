@@ -1,4 +1,4 @@
-![Daybreak banner](docs/banner.png)
+![Daybreak banner](docs/hero.png)
 
 # Daybreak
 
